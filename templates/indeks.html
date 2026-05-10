@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Mahasiswa</title>
+</head>
+<body>
+    <h1>Sistem Data Mahasiswa</h1>
+
+    <h2>Tambah Mahasiswa</h2>
+
+    <form action="/tambah-web" method="POST">
+        <input type="text" name="nama" placeholder="Nama Mahasiswa" required>
+        <input type="text" name="nim" placeholder="NIM" required>
+        <input type="text" name="jurusan" placeholder="Jurusan" required>
+        <input type="number" name="angkatan" placeholder="Angkatan" required>
+
+        <button type="submit">Tambah</button>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Mahasiswa</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Jurusan</th>
+            <th>Angkatan</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for mhs in mahasiswa %}
+        <tr>
+            <td>{{ mhs.id }}</td>
+            <td>{{ mhs.nama }}</td>
+            <td>{{ mhs.nim }}</td>
+            <td>{{ mhs.jurusan }}</td>
+            <td>{{ mhs.angkatan }}</td>
+            <td>
+
+    <a href="/edit-web/{{ mhs.id }}">
+        Edit
+    </a>
+
+    |
+
+    <a href="/hapus-web/{{ mhs.id }}">
+        Hapus
+    </a>
+
+</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
